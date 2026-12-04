@@ -97,7 +97,7 @@ struct RegionMapFrlg
     u16 dungeonWinTop;    // Never read
     u16 dungeonWinRight;  // Never read
     u16 dungeonWinBottom; // Never read
-    u8 filler[6]; 
+    u8 filler[6];
     TaskFunc mainTask;
     MainCallback savedCallback;
 }; // size = 0x47C0
@@ -113,7 +113,7 @@ struct GpuWindowParams
 struct SwitchMapMenuCursorSubsprite
 {
     u8 tiles[0x400];
-    struct Sprite *sprite;
+    struct Sprite* sprite;
     u16 tileTag;
     u16 palTag;
     s16 x;
@@ -139,15 +139,15 @@ struct SwitchMapMenu
 struct DungeonMapInfo
 {
     u16 id;
-    const u8 *name;
-    const u8 *desc;
+    const u8* name;
+    const u8* desc;
 };
 
 struct DungeonMapPreview
 {
     u16 tiles[7200];
     u16 tilemap[640];
-    const struct MapPreviewScreen * mapPreviewInfo;
+    const struct MapPreviewScreen* mapPreviewInfo;
     TaskFunc savedTask;
     u8 mainState;
     u8 drawState;
@@ -173,7 +173,7 @@ struct DungeonMapPreview
 struct MapEdge
 {
     u16 tiles[0x200];
-    struct Sprite *sprite;
+    struct Sprite* sprite;
     s16 x;
     s16 y;
     u16 tileTag;
@@ -182,7 +182,7 @@ struct MapEdge
 
 struct MapOpenCloseAnim
 {
-    struct MapEdge * mapEdges[6];
+    struct MapEdge* mapEdges[6];
     u16 tiles[0x400];
     u16 tilemap[600];
     TaskFunc exitTask;
@@ -203,11 +203,11 @@ struct MapCursor
     s16 verticalMove;
     u16 moveCounter;
     u8 snapId;
-    u8 (*inputHandler)(void);
+    u8(*inputHandler)(void);
     u16 selectedMapsec;
     u16 selectedMapsecType;
     u16 selectedDungeonType;
-    struct Sprite *sprite;
+    struct Sprite* sprite;
     u16 tileTag;
     u16 palTag;
     u16 tiles[0x80];
@@ -217,7 +217,7 @@ struct PlayerIcon
 {
     s16 x;
     s16 y;
-    struct Sprite *sprite;
+    struct Sprite* sprite;
     u16 tileTag;
     u16 palTag;
     u16 tiles[0x40];
@@ -227,7 +227,7 @@ struct MapIconSprite
 {
     u32 unused;
     u8 region;
-    struct Sprite *sprite;
+    struct Sprite* sprite;
     u16 tileTag;
     u16 palTag;
 };
@@ -264,15 +264,15 @@ struct FlyMapFrlg
     bool8 selectedDestination;
 };
 
-static EWRAM_DATA struct RegionMapFrlg * sRegionMapFrlg = NULL;
-static EWRAM_DATA struct SwitchMapMenu * sSwitchMapMenu = NULL;
-static EWRAM_DATA struct DungeonMapPreview * sDungeonMapPreview = NULL;
-static EWRAM_DATA struct MapOpenCloseAnim * sMapOpenCloseAnim = NULL;
-static EWRAM_DATA struct MapCursor * sMapCursor = NULL;
-static EWRAM_DATA struct PlayerIcon * sPlayerIcon = NULL;
-static EWRAM_DATA struct MapIcons * sMapIcons = NULL;
-static EWRAM_DATA struct RegionMapGpuRegs * sRegionMapGpuRegs[3] = {};
-static EWRAM_DATA struct FlyMapFrlg * sFlyMapFrlg = NULL;
+static EWRAM_DATA struct RegionMapFrlg* sRegionMapFrlg = NULL;
+static EWRAM_DATA struct SwitchMapMenu* sSwitchMapMenu = NULL;
+static EWRAM_DATA struct DungeonMapPreview* sDungeonMapPreview = NULL;
+static EWRAM_DATA struct MapOpenCloseAnim* sMapOpenCloseAnim = NULL;
+static EWRAM_DATA struct MapCursor* sMapCursor = NULL;
+static EWRAM_DATA struct PlayerIcon* sPlayerIcon = NULL;
+static EWRAM_DATA struct MapIcons* sMapIcons = NULL;
+static EWRAM_DATA struct RegionMapGpuRegs* sRegionMapGpuRegs[3] = {};
+static EWRAM_DATA struct FlyMapFrlg* sFlyMapFrlg = NULL;
 
 static void InitRegionMapType(void);
 static void CB2_OpenRegionMap(void);
@@ -292,14 +292,14 @@ static void UpdateMapsecNameBox(void);
 static void DisplayCurrentMapName(void);
 static void DrawDungeonNameBox(void);
 static void DisplayCurrentDungeonName(void);
-static void BufferRegionMapBg(u8, u16 *);
+static void BufferRegionMapBg(u8, u16*);
 static bool8 GetRegionMapPermission(u8);
 static u8 GetSelectedRegionMap(void);
 static void InitSwitchMapMenu(u8, u8, TaskFunc);
 static void Task_SwitchMapMenu(u8);
 static void FreeSwitchMapMenu(u8);
 static bool8 BrightenScreenForSwitchMapMenu(void);
-static void LoadSwitchMapTilemap(u8, u16 *);
+static void LoadSwitchMapTilemap(u8, u16*);
 static void SetGpuRegsToDimScreen(void);
 static bool8 DimScreenForSwitchMapMenu(void);
 static bool8 HandleSwitchMapInput(void);
@@ -312,7 +312,7 @@ static void Task_DungeonMapPreview(u8);
 static void Task_DrawDungeonMapPreviewFlavorText(u8);
 static void FreeDungeonMapPreview(u8);
 static void InitScreenForDungeonMapPreview(void);
-static void CopyMapPreviewTilemapToBgTilemapBuffer(u8, const u16 *);
+static void CopyMapPreviewTilemapToBgTilemapBuffer(u8, const u16*);
 static bool8 UpdateDungeonMapPreview(bool8);
 static void InitMapOpenAnim(u8, TaskFunc);
 static void InitScreenForMapOpenAnim(void);
@@ -365,10 +365,10 @@ static void SetBldAlpha(u16, u16);
 static void SetWinIn(u16, u16);
 static void SetWinOut(u16);
 static void SetDispCnt(u8, bool8);
-static void SetGpuWindowDims(u8, const struct GpuWindowParams *);
+static void SetGpuWindowDims(u8, const struct GpuWindowParams*);
 static void FreeAndResetGpuRegs(void);
-static void PrintTopBarTextLeft(const u8 *);
-static void PrintTopBarTextRight(const u8 *);
+static void PrintTopBarTextLeft(const u8*);
+static void PrintTopBarTextRight(const u8*);
 static void ClearOrDrawTopBar(bool8);
 static void Task_FlyMap(u8);
 static void InitFlyMap(void);
@@ -446,7 +446,7 @@ static const struct BgTemplate sRegionMapBgTemplates[] = {
 };
 
 static const struct WindowTemplate sRegionMapWindowTemplates[] = {
-    [WIN_MAP_NAME] = 
+    [WIN_MAP_NAME] =
     {
         .bg = 3,
         .tilemapLeft = 3,
@@ -455,7 +455,7 @@ static const struct WindowTemplate sRegionMapWindowTemplates[] = {
         .height = 2,
         .paletteNum = 12,
         .baseBlock = 0x001
-    }, 
+    },
     [WIN_DUNGEON_NAME] =
     {
         .bg = 3,
@@ -465,7 +465,7 @@ static const struct WindowTemplate sRegionMapWindowTemplates[] = {
         .height = 2,
         .paletteNum = 12,
         .baseBlock = 0x01f
-    }, 
+    },
     [WIN_MAP_PREVIEW] =
     {
         .bg = 3,
@@ -485,7 +485,7 @@ static const struct WindowTemplate sRegionMapWindowTemplates[] = {
         .height = 2,
         .paletteNum = 12,
         .baseBlock = 0x150
-    }, 
+    },
     [WIN_TOPBAR_RIGHT] =
     {
         .bg = 3,
@@ -498,12 +498,12 @@ static const struct WindowTemplate sRegionMapWindowTemplates[] = {
     }, DUMMY_WIN_TEMPLATE
 };
 
-ALIGNED(4) const u8 sTextColor_White[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,       TEXT_COLOR_DARK_GRAY};
-ALIGNED(4) const u8 sTextColor_Green[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GREEN, TEXT_COLOR_DARK_GRAY};
-ALIGNED(4) const u8 sTextColor_Red[]   = {TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_1,   TEXT_COLOR_DARK_GRAY};
+ALIGNED(4) const u8 sTextColor_White[] = { TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,       TEXT_COLOR_DARK_GRAY };
+ALIGNED(4) const u8 sTextColor_Green[] = { TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GREEN, TEXT_COLOR_DARK_GRAY };
+ALIGNED(4) const u8 sTextColor_Red[] = { TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_1,   TEXT_COLOR_DARK_GRAY };
 
-static const u8 *const sTextColorTable[] = {
-    [MAPSECTYPE_CITY_CANFLY - 2]     = sTextColor_Green,
+static const u8* const sTextColorTable[] = {
+    [MAPSECTYPE_CITY_CANFLY - 2] = sTextColor_Green,
     [MAPSECTYPE_CITY_CANTFLY - 2] = sTextColor_Red
 };
 
@@ -523,7 +523,7 @@ static const u8 sSeviiMapsecs[3][30] = {
         MAPSEC_THREE_ISLE_PATH,
         MAPSEC_EMBER_SPA,
         MAPSEC_NONE
-    }, 
+    },
     [REGIONMAP_SEVII45 - 1] =
     {
         MAPSEC_FOUR_ISLAND,
@@ -537,8 +537,8 @@ static const u8 sSeviiMapsecs[3][30] = {
         MAPSEC_ROCKET_WAREHOUSE,
         MAPSEC_LOST_CAVE,
         MAPSEC_NONE
-    }, 
-    [REGIONMAP_SEVII67 - 1] = 
+    },
+    [REGIONMAP_SEVII67 - 1] =
     {
         MAPSEC_SEVEN_ISLAND,
         MAPSEC_SIX_ISLAND,
@@ -572,33 +572,33 @@ static const u8 sSeviiMapsecs[3][30] = {
 };
 
 ALIGNED(4) static const bool8 sRegionMapPermissions[REGIONMAP_TYPE_COUNT][MAPPERM_COUNT] = {
-    [REGIONMAP_TYPE_NORMAL] = 
+    [REGIONMAP_TYPE_NORMAL] =
     {
-        [MAPPERM_HAS_SWITCH_BUTTON]    = TRUE, 
-        [MAPPERM_HAS_MAP_PREVIEW]      = TRUE, 
-        [MAPPERM_HAS_OPEN_ANIM]        = TRUE, 
+        [MAPPERM_HAS_SWITCH_BUTTON] = TRUE,
+        [MAPPERM_HAS_MAP_PREVIEW] = TRUE,
+        [MAPPERM_HAS_OPEN_ANIM] = TRUE,
         [MAPPERM_HAS_FLY_DESTINATIONS] = FALSE
     },
-    [REGIONMAP_TYPE_WALL] = 
+    [REGIONMAP_TYPE_WALL] =
     {
-        [MAPPERM_HAS_SWITCH_BUTTON]    = FALSE, 
-        [MAPPERM_HAS_MAP_PREVIEW]      = FALSE, 
-        [MAPPERM_HAS_OPEN_ANIM]        = FALSE, 
+        [MAPPERM_HAS_SWITCH_BUTTON] = FALSE,
+        [MAPPERM_HAS_MAP_PREVIEW] = FALSE,
+        [MAPPERM_HAS_OPEN_ANIM] = FALSE,
         [MAPPERM_HAS_FLY_DESTINATIONS] = FALSE
     },
-    [REGIONMAP_TYPE_FLY] = 
+    [REGIONMAP_TYPE_FLY] =
     {
-        [MAPPERM_HAS_SWITCH_BUTTON]    = FALSE, 
-        [MAPPERM_HAS_MAP_PREVIEW]      = FALSE, 
-        [MAPPERM_HAS_OPEN_ANIM]        = FALSE, 
-        [MAPPERM_HAS_FLY_DESTINATIONS] = TRUE 
+        [MAPPERM_HAS_SWITCH_BUTTON] = FALSE,
+        [MAPPERM_HAS_MAP_PREVIEW] = FALSE,
+        [MAPPERM_HAS_OPEN_ANIM] = FALSE,
+        [MAPPERM_HAS_FLY_DESTINATIONS] = TRUE
     }
 };
 
 static const struct GpuWindowParams sMapsecNameWindowDims[3] = {
-    [WIN_MAP_NAME]     = {.left = 24, .top = 16, .right = 144, .bottom = 32},
+    [WIN_MAP_NAME] = {.left = 24, .top = 16, .right = 144, .bottom = 32},
     [WIN_DUNGEON_NAME] = {.left = 24, .top = 32, .right = 144, .bottom = 48},
-    [CLEAR_NAME]       = {.left =  0, .top =  0, .right =   0, .bottom =  0}
+    [CLEAR_NAME] = {.left = 0, .top = 0, .right = 0, .bottom = 0}
 };
 
 static const struct OamData sOamData_SwitchMapCursor = {
@@ -612,7 +612,7 @@ static const union AnimCmd sAnim_SwitchMapCursor[] = {
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd *const sAnims_SwitchMapCursor[] = {
+static const union AnimCmd* const sAnims_SwitchMapCursor[] = {
     sAnim_SwitchMapCursor
 };
 
@@ -705,14 +705,14 @@ static const union AnimCmd sAnim_MapEdge[] = {
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd *const sAnims_MapEdge[] = {
+static const union AnimCmd* const sAnims_MapEdge[] = {
     sAnim_MapEdge
 };
 
 static const struct GpuWindowParams sMapWindowDim = {
-    .left = 24, 
-    .top = 16, 
-    .right = 216, 
+    .left = 24,
+    .top = 16,
+    .right = 216,
     .bottom = 160
 };
 
@@ -728,7 +728,7 @@ static const union AnimCmd sAnim_MapCursor[] = {
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd *const sAnims_MapCursor[] = {
+static const union AnimCmd* const sAnims_MapCursor[] = {
     sAnim_MapCursor
 };
 
@@ -743,7 +743,7 @@ static const union AnimCmd sAnim_PlayerIcon[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_PlayerIcon[] = {
+static const union AnimCmd* const sAnims_PlayerIcon[] = {
     sAnim_PlayerIcon
 };
 
@@ -775,11 +775,11 @@ static const union AnimCmd sAnim_DungeonIconNotVisited[] = {
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd *const sAnims_FlyIcon[] = {
+static const union AnimCmd* const sAnims_FlyIcon[] = {
     sAnim_FlyIcon
 };
 
-static const union AnimCmd *const sAnims_DungeonIcon[] = {
+static const union AnimCmd* const sAnims_DungeonIcon[] = {
     sAnim_DungeonIconVisited,
     sAnim_DungeonIconNotVisited
 };
@@ -794,12 +794,12 @@ static const u8 sWinRegs[][2] = {
     {REG_OFFSET_WIN1V, REG_OFFSET_WIN1H}
 };
 
-static const u8 sTextColors[] = {TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
+static const u8 sTextColors[] = { TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY };
 
 #include "data/region_map/region_map_layout_kanto.h"
-#include "data/region_map/region_map_layout_sevii123.h"
-#include "data/region_map/region_map_layout_sevii45.h"
-#include "data/region_map/region_map_layout_sevii67.h"
+#include "data/region_map/region_map_layout_sevii_123.h"
+#include "data/region_map/region_map_layout_sevii_45.h"
+#include "data/region_map/region_map_layout_sevii_67.h"
 
 static const u8 sText_RegionMap_NoData[] = _("No data");
 static const u8 gText_RegionMap_Space[] = _(" ");
@@ -811,7 +811,7 @@ static const u8 gText_RegionMap_AButtonOK[] = _("{A_BUTTON}OK");
 static const u8 gText_RegionMap_DPadMove[] = _("{DPAD_NONE}MOVE");
 static const u8 gText_RegionMap_UpDownPick[] = _("{DPAD_UPDOWN}PICK");
 
-static void RegionMap_DarkenPalette(u16 *pal, u16 size, u16 tint)
+static void RegionMap_DarkenPalette(u16* pal, u16 size, u16 tint)
 {
     int i;
     int r, g, b;
@@ -1044,8 +1044,8 @@ static void PlaySEForSelectedMapsec(void)
 {
     if (SelectedMapsecSEEnabled())
     {
-        if ((GetSelectedMapsecType(LAYER_MAP) != MAPSECTYPE_ROUTE && GetSelectedMapsecType(LAYER_MAP) != MAPSECTYPE_NONE) 
-         || (GetSelectedMapsecType(LAYER_DUNGEON) != MAPSECTYPE_ROUTE && GetSelectedMapsecType(LAYER_DUNGEON) != MAPSECTYPE_NONE))
+        if ((GetSelectedMapsecType(LAYER_MAP) != MAPSECTYPE_ROUTE && GetSelectedMapsecType(LAYER_MAP) != MAPSECTYPE_NONE)
+            || (GetSelectedMapsecType(LAYER_DUNGEON) != MAPSECTYPE_ROUTE && GetSelectedMapsecType(LAYER_DUNGEON) != MAPSECTYPE_NONE))
             PlaySE(SE_DEX_SCROLL);
         if (GetMapCursorX() == SWITCH_BUTTON_X && GetMapCursorY() == SWITCH_BUTTON_Y && GetRegionMapPermission(MAPPERM_HAS_SWITCH_BUTTON) == TRUE)
             PlaySE(SE_M_SPIT_UP);
@@ -1233,9 +1233,9 @@ static void SetRegionMapVBlankCB(void)
 
 static void InitRegionMapBgs(void)
 {
-    DmaFillLarge16(3, 0, (void *)VRAM, VRAM_SIZE, 0x1000);
-    DmaFill32Defvars(3, 0, (void *)OAM, OAM_SIZE);
-    DmaFill16Defvars(3, 0, (void *)PLTT, PLTT_SIZE);
+    DmaFillLarge16(3, 0, (void*)VRAM, VRAM_SIZE, 0x1000);
+    DmaFill32Defvars(3, 0, (void*)OAM, OAM_SIZE);
+    DmaFill16Defvars(3, 0, (void*)PLTT, PLTT_SIZE);
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
     ResetBgsAndClearDma3BusyFlags(FALSE);
     InitBgsFromTemplates(0, sRegionMapBgTemplates, NELEMS(sRegionMapBgTemplates));
@@ -1356,12 +1356,12 @@ static void ClearMapsecNameText(void)
     CopyWindowToVram(WIN_DUNGEON_NAME, COPYWIN_FULL);
 }
 
-static void BufferRegionMapBg(u8 bg, u16 *map)
+static void BufferRegionMapBg(u8 bg, u16* map)
 {
     s16 i;
     s16 j;
     u8 whichMap;
-    u16 *buffer = sRegionMapFrlg->bgTilemapBuffers[bg];
+    u16* buffer = sRegionMapFrlg->bgTilemapBuffers[bg];
     for (i = 0; i < 20; i++)
     {
         for (j = 0; j < 32; j++)
@@ -1595,11 +1595,11 @@ static bool8 BrightenScreenForSwitchMapMenu(void)
     }
 }
 
-static void LoadSwitchMapTilemap(u8 bg, u16 *map)
+static void LoadSwitchMapTilemap(u8 bg, u16* map)
 {
     s16 i;
     s16 j;
-    u16 *buffer = sRegionMapFrlg->bgTilemapBuffers[bg];
+    u16* buffer = sRegionMapFrlg->bgTilemapBuffers[bg];
     for (i = 0; i < 20; i++)
     {
         for (j = 0; j < 32; j++)
@@ -1695,7 +1695,7 @@ static bool8 HandleSwitchMapInput(void)
     return FALSE;
 }
 
-static void SpriteCB_SwitchMapCursor(struct Sprite *sprite)
+static void SpriteCB_SwitchMapCursor(struct Sprite* sprite)
 {
     sprite->y = sSwitchMapMenu->highlight.top + 16;
 }
@@ -1774,7 +1774,7 @@ static void FreeSwitchMapCursor(void)
     }
 }
 
-static const u8 *GetDungeonFlavorText(u16 mapsec)
+static const u8* GetDungeonFlavorText(u16 mapsec)
 {
     u8 i;
     for (i = 0; i < NELEMS(sDungeonInfo); i++)
@@ -1785,7 +1785,7 @@ static const u8 *GetDungeonFlavorText(u16 mapsec)
     return sText_RegionMap_NoData;
 }
 
-static const u8 *GetDungeonName(u16 mapsec)
+static const u8* GetDungeonName(u16 mapsec)
 {
     u8 i;
     for (i = 0; i < NELEMS(sDungeonInfo); i++)
@@ -1963,7 +1963,7 @@ static void FreeDungeonMapPreview(u8 taskId)
     FREE_IF_NOT_NULL(sDungeonMapPreview);
 }
 
-static void CopyMapPreviewTilemapToBgTilemapBuffer(u8 bgId, const u16 * tilemap)
+static void CopyMapPreviewTilemapToBgTilemapBuffer(u8 bgId, const u16* tilemap)
 {
     CopyToBgTilemapBufferRect(2, tilemap, 0, 0, 32, 20);
 }
@@ -2037,7 +2037,7 @@ static bool8 UpdateDungeonMapPreview(bool8 closing)
     return FALSE;
 }
 
-static void SpriteCB_MapEdge(struct Sprite *sprite)
+static void SpriteCB_MapEdge(struct Sprite* sprite)
 {
 }
 
@@ -2529,7 +2529,7 @@ static bool8 MoveMapEdgesInward(void)
     return FALSE;
 }
 
-static void SpriteCB_MapCursor(struct Sprite *sprite)
+static void SpriteCB_MapCursor(struct Sprite* sprite)
 {
     if (sMapCursor->moveCounter != 0)
     {
@@ -2650,15 +2650,15 @@ static u8 HandleRegionMapInput(void)
     if (JOY_NEW(A_BUTTON))
     {
         input = MAP_INPUT_A_BUTTON;
-        if (sMapCursor->x == CANCEL_BUTTON_X 
-         && sMapCursor->y == CANCEL_BUTTON_Y)
+        if (sMapCursor->x == CANCEL_BUTTON_X
+            && sMapCursor->y == CANCEL_BUTTON_Y)
         {
             PlaySE(SE_M_HYPER_BEAM2);
             input = MAP_INPUT_CANCEL;
         }
-        if (sMapCursor->x == SWITCH_BUTTON_X 
-         && sMapCursor->y == SWITCH_BUTTON_Y 
-         && GetRegionMapPermission(MAPPERM_HAS_SWITCH_BUTTON) == TRUE)
+        if (sMapCursor->x == SWITCH_BUTTON_X
+            && sMapCursor->y == SWITCH_BUTTON_Y
+            && GetRegionMapPermission(MAPPERM_HAS_SWITCH_BUTTON) == TRUE)
         {
             PlaySE(SE_M_HYPER_BEAM2);
             input = MAP_INPUT_SWITCH;
@@ -2781,9 +2781,9 @@ static u16 GetMapsecUnderCursor(void)
 {
     u8 mapsec;
     if (sMapCursor->y < 0
-     || sMapCursor->y >= MAP_HEIGHT
-     || sMapCursor->x < 0
-     || sMapCursor->x >= MAP_WIDTH)
+        || sMapCursor->y >= MAP_HEIGHT
+        || sMapCursor->x < 0
+        || sMapCursor->x >= MAP_WIDTH)
         return MAPSEC_NONE;
 
     mapsec = GetSelectedMapSection(GetSelectedRegionMap(), LAYER_MAP, sMapCursor->y, sMapCursor->x);
@@ -2796,9 +2796,9 @@ static u16 GetDungeonMapsecUnderCursor(void)
 {
     u8 mapsec;
     if (sMapCursor->y < 0
-     || sMapCursor->y >= MAP_HEIGHT
-     || sMapCursor->x < 0
-     || sMapCursor->x >= MAP_WIDTH)
+        || sMapCursor->y >= MAP_HEIGHT
+        || sMapCursor->x < 0
+        || sMapCursor->x >= MAP_WIDTH)
         return MAPSEC_NONE;
 
     mapsec = GetSelectedMapSection(GetSelectedRegionMap(), LAYER_DUNGEON, sMapCursor->y, sMapCursor->x);
@@ -2959,8 +2959,8 @@ static void GetPlayerPositionOnRegionMap(void)
     u16 x;
     u16 y;
 
-    const struct MapHeader * mapHeader;
-    struct WarpData * warp;
+    const struct MapHeader* mapHeader;
+    struct WarpData* warp;
 
     switch (GetMapTypeByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
     {
@@ -3624,7 +3624,7 @@ static void SetDispCnt(u8 idx, bool8 clear)
     }
 }
 
-static void SetGpuWindowDims(u8 winIdx, const struct GpuWindowParams *data)
+static void SetGpuWindowDims(u8 winIdx, const struct GpuWindowParams* data)
 {
     SetGpuReg(sWinRegs[winIdx][0], WIN_RANGE(data->top, data->bottom));
     SetGpuReg(sWinRegs[winIdx][1], WIN_RANGE(data->left, data->right));
@@ -3636,7 +3636,7 @@ static void FreeAndResetGpuRegs(void)
     ResetGpuRegs();
 }
 
-static void PrintTopBarTextLeft(const u8 *str)
+static void PrintTopBarTextLeft(const u8* str)
 {
     if (sRegionMapFrlg->permissions[MAPPERM_HAS_OPEN_ANIM] == TRUE)
         FillWindowPixelBuffer(WIN_TOPBAR_LEFT, PIXEL_FILL(0));
@@ -3646,7 +3646,7 @@ static void PrintTopBarTextLeft(const u8 *str)
     CopyWindowToVram(WIN_TOPBAR_LEFT, COPYWIN_GFX);
 }
 
-static void PrintTopBarTextRight(const u8 *str)
+static void PrintTopBarTextRight(const u8* str)
 {
     if (sRegionMapFrlg->permissions[MAPPERM_HAS_OPEN_ANIM] == TRUE)
         FillWindowPixelBuffer(WIN_TOPBAR_RIGHT, PIXEL_FILL(0));
